@@ -59,14 +59,12 @@ async def review_extraction(pdf_path: str, extraction: dict) -> dict:
         tools=[read_paper_for_review],
     )
 
-    prompt = REVIEWER_USER_PROMPT.format(
+    user_message = REVIEWER_USER_PROMPT.format(
         paper_text=paper_text,
         extraction_json=extraction_json,
     )
 
-    response = await reviewer.ask(
-        f"Please review the extraction from '{pdf_path}' for accuracy and completeness."
-    )
+    response = await reviewer.ask(user_message)
 
     raw_output = response.body if hasattr(response, "body") else str(response)
     review = _parse_json_response(raw_output)
